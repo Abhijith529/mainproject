@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block slider %}
+{% endblock slider %}
+{% block footer %}
+{% endblock footer %}
+{% block content %}
+{%  if payment.is_online %}
+<form action="{% url 'cart:payment_success' %}" method="POST">
+<script
+   src="https://checkout.razorpay.com/v1/checkout.js"
+    data-key="rzp_test_RnRKy05OxZA7vQ"
+    data-amount="{{payment.amount}}"
+    data-currency="INR"
+    data-order_id="{{payment.id}}"
+    data-buttontext="Pay with Razorpay"
+    data-name="Acme Corp"
+    data-description="A Wild Sheep Chase is the third novel by Japanese author Haruki Murakami"
+    data-image="https://example.com/your_logo.jpg"
+    data-prefill.name={{user.username}}
+    data-prefill.email="gaurav.kumar@example.com"
+    data-theme.color="#F37254"
+></script>
+<input type="hidden" custom="Hidden Element" name="hidden"/>
+</form>
+{% else %}
+
+<h1>Your Order Placed Successfully</h1>
+{% endif %}
+{% endblock %}

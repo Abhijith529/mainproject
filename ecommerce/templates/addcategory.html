@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block slider %}
+{% endblock slider %}
+{% block footer %}
+{% endblock footer %}
+{% block content %}
+{% load crispy_forms_tags %}
+<div class="container p-5 w-50 mt-5  mb-5 border border-2 shadow text-center" id="reg">
+
+<form method="post" enctype="multipart/form-data" >
+     {% csrf_token %}
+     {{ form|crispy }}
+
+    <input type="submit">
+</form>
+</div>
+
+{% endblock %}

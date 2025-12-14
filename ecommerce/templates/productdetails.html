@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block slider %}
+{% endblock slider %}
+{% block footer %}
+{% endblock footer %}
+{% block content %}
+<div class="all-title-box">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-12">
+                    <h2>{{product.category.name}}</h2>
+                    <ul class="breadcrumb">
+                        <li class="breadcrumb-item"><a href="#">Home</a></li>
+                        <li class="breadcrumb-item active">ABOUT US</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- End All Title Box -->
+<!--   Start About Page-->
+    <div class="about-box-main">
+        <div class="container">
+            <div class="row">
+				<div class="col-lg-6">
+                    <div class="banner-frame"> <img class="img-fluid" src="{{product.image.url}}" alt="" />
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <h2 class="noo-sh-title-top">{{product.name}}</h2>
+                    <p><i class="fa-solid fa-indian-rupee-sign"></i>{{product.price}}</p>
+                    <p>Currently {{product.stock}} Is Available</p>
+                    <p>{{product.description}}</p>
+                    {% if user.is_superuser ==  True%}
+                    <a class="btn hvr-hover" href="{% url 'shop:edit' product.id %}">Add Stock</a>
+                    {% else %}    <!--normal user-->
+                    {% if product.stock > 0 %}
+					<a class="btn hvr-hover" href="{% url 'cart:addtocart' product.id %}">Add TO Cart</a>
+                    {% else %}
+                    <h3>OUT OF STOCK</h3>
+                    {% endif %}
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+{% endblock %}
